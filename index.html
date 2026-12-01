@@ -50,12 +50,16 @@
     <style>
       /* Paint the page dark before any JS/CSS arrives so there is no white flash. */
       html, body { background: #090c12; margin: 0; }
-      /* the loader: shown from the very first paint until an intro's first frame is drawn */
+      /* The loader: shown from the very first paint until an intro draws its first frame. Its motion
+         is keyed to the page clock (--t0 = minus the time it was created), so when the app takes over
+         with its own copy, the ring and dot carry on exactly where they were instead of restarting. */
       .boot { position: fixed; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; z-index: 5;
         border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.08); border-top-color: #fb5e28;
-        filter: drop-shadow(0 0 6px rgba(251, 94, 40, 0.55)); animation: boot-spin 0.9s linear infinite; pointer-events: none; }
+        filter: drop-shadow(0 0 6px rgba(251, 94, 40, 0.55)); pointer-events: none;
+        animation: boot-in 0.35s ease-out calc(var(--t0, 0ms) + 0.2s) both, boot-spin 0.9s linear var(--t0, 0ms) infinite; }
       .boot i { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
-        background: #fb5e28; box-shadow: 0 0 18px 4px rgba(251, 94, 40, 0.45); animation: boot-pulse 1.2s ease-in-out infinite; }
+        background: #fb5e28; box-shadow: 0 0 18px 4px rgba(251, 94, 40, 0.45); animation: boot-pulse 1.2s ease-in-out var(--t0, 0ms) infinite; }
+      @keyframes boot-in { from { opacity: 0; } }
       @keyframes boot-spin { to { transform: rotate(360deg); } }
       @keyframes boot-pulse { 50% { opacity: 0.3; transform: scale(0.6); } }
       @media (prefers-reduced-motion: reduce) { .boot, .boot i { animation: none; } }
@@ -64,6 +68,9 @@
   <body>
     <!-- the loader shows while the first download arrives; the intro keeps the same one until it is drawn -->
     <div id="root"><div class="boot" aria-hidden="true"><i></i></div></div>
+    <script>
+      (function () { var b = document.querySelector('#root .boot'); if (b) b.style.setProperty('--t0', -Math.round(performance.now()) + 'ms'); })();
+    </script>
     <noscript>
       <p style="font:16px/1.6 system-ui,sans-serif;color:#f2f2ef;padding:32px;max-width:560px">
         Sai Srikiran J — Student AI Architect &amp; Aspiring Entrepreneur. This portfolio needs JavaScript to run.
