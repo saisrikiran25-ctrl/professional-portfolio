@@ -302,9 +302,9 @@ export const MatrixPreloader: React.FC<{ done: boolean }> = ({ done }) => {
       const t = clock0 < 0 ? 0 : Math.max(0, (now - clock0) / 1000);
       const pdt = clock0 < 0 ? 0 : dt; // the count holds still until the picture is up
       // progress: a continuous, eased motion, stepped by time so it looks the same at any refresh rate
-      const ready = doneRef.current && (t > 2.0 || (skipRef.current && clock0 >= 0));
-      const target = ready ? 100 : Math.min(88, 6 + t * 28);
-      const want = Math.min(ready ? 62 : 38, Math.max(0, target - pct) * (ready ? 3.2 : 2.2));
+      const ready = doneRef.current && (t > 2.8 || (skipRef.current && clock0 >= 0));
+      const target = ready ? 100 : Math.min(88, 4 + t * 21);
+      const want = Math.min(ready ? 50 : 30, Math.max(0, target - pct) * (ready ? 3.2 : 2.2));
       vel += (want - vel) * (1 - Math.exp(-pdt * 4.5));
       vel = Math.max(0, vel); // progress only ever moves forward
       pct = Math.min(100, Math.max(0, Math.min(target, pct + vel * pdt)));
@@ -394,6 +394,9 @@ export const MatrixPreloader: React.FC<{ done: boolean }> = ({ done }) => {
     <div ref={rootRef} className={`pre pre--matrix ${leaving ? 'is-leaving' : ''} ${noGL ? 'pre--nogl' : ''}`} role="status" aria-label="Loading">
       <div className="pre__veil">
         <canvas ref={glRef} className="pre__gl" aria-hidden="true" />
+      </div>
+      <div className="boot pre__boot" aria-hidden="true">
+        <i />
       </div>
       <div className="pre__hud pre__hud--l">
         <b>SAI SRIKIRAN J</b>

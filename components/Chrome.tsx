@@ -350,9 +350,9 @@ const BlackHolePreloader: React.FC<{ done: boolean }> = ({ done }) => {
       // Progress is a smooth, continuous motion: it drifts toward ~88% while loading, then once
       // everything is ready it swells to 100%. Its speed eases up and down (never jumps), and it
       // is stepped by real time, so it looks the same at any refresh rate.
-      const ready = doneRef.current && (t > 2.0 || (skipRef.current && clock0 >= 0));
-      const target = ready ? 100 : Math.min(88, 6 + t * 28);
-      const want = Math.min(ready ? 62 : 38, Math.max(0, target - pct) * (ready ? 3.2 : 2.2));
+      const ready = doneRef.current && (t > 2.8 || (skipRef.current && clock0 >= 0));
+      const target = ready ? 100 : Math.min(88, 4 + t * 21);
+      const want = Math.min(ready ? 50 : 30, Math.max(0, target - pct) * (ready ? 3.2 : 2.2));
       vel += (want - vel) * (1 - Math.exp(-pdt * 4.5));
       vel = Math.max(0, vel); // progress only ever moves forward
       pct = Math.min(100, Math.max(0, Math.min(target, pct + vel * pdt)));
@@ -440,6 +440,9 @@ const BlackHolePreloader: React.FC<{ done: boolean }> = ({ done }) => {
       <div className="pre__veil">
         <canvas ref={glRef} className="pre__gl" aria-hidden="true" />
         {noGL && <div className="pre__hole" aria-hidden="true" />}
+      </div>
+      <div className="boot pre__boot" aria-hidden="true">
+        <i />
       </div>
       <div className="pre__hud pre__hud--l">
         <b>SAI SRIKIRAN J</b>
