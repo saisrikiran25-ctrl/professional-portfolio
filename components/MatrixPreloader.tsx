@@ -264,6 +264,10 @@ export const MatrixPreloader: React.FC<{ done: boolean }> = ({ done }) => {
     window.addEventListener('resize', resize);
 
     const start = performance.now();
+    // The intro's clock starts at its first drawn frame, not at mount. On a first visit the
+    // browser has no cached shader yet, so compiling can take a moment; the percentage waits
+    // for the picture instead of running ahead of a blank screen.
+    let clock0 = -1;
     let pct = 0;
     let vel = 0;
     let raf = 0;
@@ -285,20 +289,25 @@ export const MatrixPreloader: React.FC<{ done: boolean }> = ({ done }) => {
       const dt = lastNow ? Math.min(0.1, Math.max(0, (now - lastNow) / 1000)) : 0.016;
       lastNow = now;
       ema = ema * 0.85 + dt * 0.15;
-      if (linkedOk && lockStart < 0 && now - start < 2600 && ++nFrames % 15 === 0 && ema > 0.024 && quality > 0.3) {
+      if (linkedOk && lockStart < 0 && clock0 >= 0 && now - clock0 < 2600 && ++nFrames % 15 === 0 && ema > 0.024 && quality > 0.3) {
         quality *= 0.78;
         resize();
       }
       if (gl && par && !linkedOk && !failed && gl.getProgramParameter(prog!, par.COMPLETION_STATUS_KHR)) finishSetup();
 
-      const t = Math.max(0, (now - start) / 1000);
+      if (clock0 < 0 && (shown || failed || !gl || now - start > 7000)) {
+        clock0 = now;
+        root.dataset.live = '1'; // an attribute React does not manage, so re-renders keep it
+      }
+      const t = clock0 < 0 ? 0 : Math.max(0, (now - clock0) / 1000);
+      const pdt = clock0 < 0 ? 0 : dt; // the count holds still until the picture is up
       // progress: a continuous, eased motion, stepped by time so it looks the same at any refresh rate
-      const ready = doneRef.current && (t > 2.0 || skipRef.current);
+      const ready = doneRef.current && (t > 2.0 || (skipRef.current && clock0 >= 0));
       const target = ready ? 100 : Math.min(88, 6 + t * 28);
       const want = Math.min(ready ? 62 : 38, Math.max(0, target - pct) * (ready ? 3.2 : 2.2));
-      vel += (want - vel) * (1 - Math.exp(-dt * 4.5));
+      vel += (want - vel) * (1 - Math.exp(-pdt * 4.5));
       vel = Math.max(0, vel); // progress only ever moves forward
-      pct = Math.min(100, Math.max(0, Math.min(target, pct + vel * dt)));
+      pct = Math.min(100, Math.max(0, Math.min(target, pct + vel * pdt)));
       if (ready && pct > 99.3) pct = 100;
       if (reduced) pct = ready ? 100 : Math.min(88, pct);
 

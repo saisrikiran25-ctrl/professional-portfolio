@@ -50,10 +50,15 @@
     <style>
       /* Paint the page dark before any JS/CSS arrives so there is no white flash. */
       html, body { background: #090c12; margin: 0; }
+      .boot { position: fixed; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+        background: #fb5e28; box-shadow: 0 0 24px 6px rgba(251, 94, 40, 0.45); animation: boot 1.2s ease-in-out infinite; }
+      @keyframes boot { 50% { opacity: 0.25; transform: scale(0.7); } }
+      @media (prefers-reduced-motion: reduce) { .boot { animation: none; } }
     </style>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- a small glow shows while the first download arrives; the app replaces it when it mounts -->
+    <div id="root"><div class="boot" aria-hidden="true"></div></div>
     <noscript>
       <p style="font:16px/1.6 system-ui,sans-serif;color:#f2f2ef;padding:32px;max-width:560px">
         Sai Srikiran J — Student AI Architect &amp; Aspiring Entrepreneur. This portfolio needs JavaScript to run.

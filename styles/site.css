@@ -433,7 +433,7 @@ button {
 }
 .pre__gl {
   opacity: 0;
-  transition: opacity 0.9s ease-out;
+  transition: opacity 0.6s ease-out;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -467,6 +467,11 @@ button {
 .pre__skip,
 .pre__bar {
   transition: opacity 0.4s;
+}
+/* the readout appears with the picture, so nothing counts over a blank screen */
+.pre:not([data-live]) .pre__meter,
+.pre:not([data-live]) .pre__bar {
+  opacity: 0;
 }
 .pre.is-leaving .pre__hud,
 .pre.is-leaving .pre__name,
