@@ -175,8 +175,7 @@ body::after {
 /* ---- panels: green-edged, lit from within -------------------------------------------- */
 .preview,
 .tl__card,
-.viewer__panel,
-.footer__grid > div:first-child {
+.viewer__panel {
   border: 1px solid var(--border-light);
   box-shadow: inset 0 0 40px -22px rgba(251, 94, 40, 0.45), 0 0 34px -14px rgba(251, 94, 40, 0.4);
 }
