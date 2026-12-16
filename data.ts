@@ -285,6 +285,22 @@ export const academicWork: Project[] = [
     link: 'https://saisrikiran25-ctrl.github.io/decision-simulator/',
     status: 'Live',
   },
+  {
+    id: 'schooling-and-marriage',
+    title: 'Schooling & Marriage Before 18',
+    category: 'ACADEMIC',
+    description:
+      'An Advanced Statistics group project asking how marriage before 18 varies with women’s schooling across 341 districts in 21 states and union territories (NFHS-5, 2019–20). Ten points more schooling goes with 6.45 points less early marriage: an association, not proof of cause.',
+    techStack: ['Interactive study', 'NFHS-5 district data', 'Regression', 'In-browser Python'],
+    features: [
+      'District Scatter & Search',
+      'Statistics Lab in Python',
+      'Guess-the-Gap Challenge',
+      'PDF Report & Data Downloads',
+    ],
+    link: 'https://saisrikiran25-ctrl.github.io/statistics-project/',
+    status: 'Live',
+  },
 ];
 
 export const education: Education[] = [
