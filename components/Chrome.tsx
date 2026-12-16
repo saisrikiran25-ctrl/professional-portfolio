@@ -567,9 +567,6 @@ export const Header: React.FC<HeaderProps> = ({ fullOpen, onFull }) => {
             <button type="button" className={!fullOpen ? 'is-on' : ''} aria-pressed={!fullOpen} onClick={() => onFull(false)}>
               Featured<i>.</i>
             </button>
-            <button type="button" className={fullOpen ? 'is-on' : ''} aria-pressed={fullOpen} onClick={() => onFull(true)}>
-              Full<i>.</i>
-            </button>
           </div>
           <button
             type="button"
@@ -591,17 +588,6 @@ export const Header: React.FC<HeaderProps> = ({ fullOpen, onFull }) => {
               {l.label}
             </a>
           ))}
-          <button
-            type="button"
-            className="menu__full"
-            tabIndex={menu ? 0 : -1}
-            onClick={() => {
-              setMenu(false);
-              onFull(true);
-            }}
-          >
-            Full index
-          </button>
         </nav>
       </div>
     </>

@@ -21,7 +21,7 @@ const VENTURE_BLURB =
   'Active ventures currently in incubation and public beta. Hover or tap any card to reveal architectural blueprints, market thesis, and investment opportunities.';
 
 const ACADEMIC_BLURB =
-  'Coursework from the MBA, built as working, deployed prototypes rather than slide decks.';
+  'Coursework from the BBA, built as working, deployed prototypes rather than slide decks.';
 
 /**
  * Work — the signature module.

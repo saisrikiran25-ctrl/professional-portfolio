@@ -236,7 +236,7 @@ export const projects: Project[] = [
   }
 ];
 
-/** Coursework built as part of the MBA — kept apart from the commercial projects. */
+/** Coursework built as part of the BBA — kept apart from the commercial projects. */
 export const academicWork: Project[] = [
   {
     id: 'urja-kaushal',
