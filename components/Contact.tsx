@@ -188,8 +188,8 @@ const Contact: React.FC<ContactProps> = ({ showToast }) => {
             <div className="chan__block">
               <p className="chan__kicker">DIRECT CHANNELS</p>
               <h4>REACH SAI SRIKIRAN</h4>
-              <a href="mailto:jandhyala.saisrikiran25@iimb.ac.in" className="chan__link">
-                jandhyala.saisrikiran25@iimb.ac.in
+              <a href="mailto:saisrikiran_ipm25@iift.edu" className="chan__link">
+                saisrikiran_ipm25@iift.edu
               </a>
               <a href="tel:9987403394" className="chan__link">
                 +91 9987403394

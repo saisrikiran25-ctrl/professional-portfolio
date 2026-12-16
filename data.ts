@@ -325,7 +325,7 @@ export const education: Education[] = [
   {
     institution: 'IIM Bangalore',
     degree: 'BBA in Digital Business and Entrepreneurship',
-    timeline: '2025 - 2028',
+    timeline: '2025 - 2026',
     details: ['Focus on AI Strategy', 'Digital Product Management']
   }
 ];

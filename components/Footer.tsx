@@ -82,7 +82,7 @@ const Footer: React.FC = () => {
               <a href="https://github.com/saisrikiran25-ctrl" target="_blank" rel="noreferrer" title="GitHub" aria-label="GitHub">
                 <GitHubIcon size={16} />
               </a>
-              <a href="mailto:jandhyala.saisrikiran25@iimb.ac.in" title="Email" aria-label="Email">
+              <a href="mailto:saisrikiran_ipm25@iift.edu" title="Email" aria-label="Email">
                 <Mail size={16} />
               </a>
             </div>
